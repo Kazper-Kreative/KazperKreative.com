@@ -58,6 +58,7 @@ export interface Project {
   overview: { kicker: string; title: string; lead: string; dim: string };
   pillars: { kicker: string; title: string; items: Pillar[] };
   gallery: { kicker: string; title: string; note: string; images?: string[] };
+  faq?: { q: string; a: string }[]; // shown on the case study and as FAQPage data for search
   cta: {
     kicker: string;
     title: string;
@@ -112,6 +113,12 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
       note: "Captured in Unreal Engine 5 · more on the Steam page",
       images: ["/assets/gst-1.jpg", "/assets/gst-3.jpg", "/assets/gst-4.jpg"],
     },
+    faq: [
+      { q: "Can I play solo?", a: "Yes. Play alone and AI bots fill every open seat in your squad. Give them orders from the command menu (follow, hold, move, breach) or let them search on their own, and choose which role and gear each one brings. You can also go in by yourself. Roles and their gear can be swapped at the GST van at any time." },
+      { q: "How is the game balanced for smaller squads?", a: "The Entity scales to the squad it's hunting. Whether you go in alone, with bots or with a full squad of friends, it's tuned to give you a fair fight." },
+      { q: "Is there only one enemy?", a: "There's one Entity per job, but it never fights alone. It possesses the civilians you came to rescue and turns them against you, armed with kitchen knives or whatever else they can grab. It can take control of your own teammates and turn their weapons on the squad. It wakes toys that charge at you, and its curse spreads roots through the building that grab and lash at anyone nearby. One demon, and everything around you can become its weapon." },
+      { q: "Will there be enemy variety?", a: "The Entity is the one enemy, but no two encounters play the same. Who it takes, how it moves a possessed body and when it chooses to show itself all change from job to job, and the house reshuffles its layout every match. You can also face a human Entity instead of the AI, in ranked PvP or against friends in a simulated job." },
+    ],
     cta: {
       kicker: "Wishlist now",
       title: "Early Access January 14, 2027.",

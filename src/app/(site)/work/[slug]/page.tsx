@@ -63,6 +63,18 @@ export default async function CaseStudyPage({
             creator: org,
             url: pageUrl,
           },
+      ...(project.faq?.length
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: project.faq.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -223,6 +235,29 @@ export default async function CaseStudyPage({
           </div>
         </div>
       </section>
+
+      {project.faq?.length ? (
+        <section className="section-sm" id="faq">
+          <div className="wrap" style={{ maxWidth: 880 }}>
+            <span className="kicker" data-reveal>
+              FAQ
+            </span>
+            <h2 data-reveal data-delay="1" style={{ margin: "14px 0 18px" }}>
+              Questions players ask.
+            </h2>
+            <div className="grid" style={{ gap: 0 }}>
+              {project.faq.map((f) => (
+                <details className="devrow" key={f.q} style={{ display: "block", cursor: "pointer" }}>
+                  <summary style={{ fontWeight: 600, fontSize: 18 }}>{f.q}</summary>
+                  <p className="dim" style={{ marginTop: 10, maxWidth: "70ch" }}>
+                    {f.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section">
         <div className="wrap">
