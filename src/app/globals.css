@@ -321,6 +321,7 @@ html.reveal-fallback [data-reveal]{opacity:1!important;transform:none!important;
 .status.dev::before{background:var(--ir-cyan);box-shadow:0 0 10px var(--ir-cyan)}
 .status.prealpha::before{background:var(--ir-pink);box-shadow:0 0 10px var(--ir-pink)}
 .status.concept::before{background:var(--ir-violet);box-shadow:0 0 10px var(--ir-violet)}
+.status.out::before{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
 .flag{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;line-height:1;color:#fff;border:1px solid transparent;background-image:linear-gradient(rgba(7,7,12,.78),rgba(7,7,12,.78)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .proj-art{position:relative}
 .proj-art .status{position:absolute;top:14px;left:14px;z-index:2}
@@ -870,4 +871,23 @@ html.reveal-fallback [data-reveal]{opacity:1!important;transform:none!important;
 @media (max-width:760px){
   .kz-agenda-item{grid-template-columns:auto 58px 1fr;gap:10px}
   .kz-tab{padding:6px 6px}
+}
+
+/* ---- Ghost Strike Team spotlight (home) ----
+   The flagship band under the hero: the key art full-bleed, darkened toward the copy. */
+.gst-spot{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#05060a}
+.gst-spot-art{position:absolute;inset:0;background:url(/assets/gst-keyart.jpg) center 78%/cover no-repeat}
+.gst-spot-art::after{content:'';position:absolute;inset:0;background:
+    linear-gradient(90deg, rgba(5,6,10,.94) 0%, rgba(5,6,10,.78) 38%, rgba(5,6,10,.18) 72%, rgba(5,6,10,.35) 100%),
+    linear-gradient(0deg, rgba(5,6,10,.85) 0%, transparent 35%)}
+.gst-spot-inner{position:relative;padding:clamp(80px,11vw,150px) 0;max-width:620px}
+.gst-spot-logo{width:150px;height:auto;display:block;margin:18px 0 10px;filter:drop-shadow(0 4px 24px rgba(0,0,0,.6))}
+.gst-spot h2{margin:6px 0 16px}
+.gst-spot .lead{color:#d9dae6}
+.gst-spot-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:20px 0 4px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim)}
+.gst-spot-facts b{color:var(--text);font-weight:500}
+.chip-link{text-decoration:none}
+@media (max-width: 860px){
+  .gst-spot-art{background-position:62% 78%}
+  .gst-spot-art::after{background:linear-gradient(0deg, rgba(5,6,10,.96) 0%, rgba(5,6,10,.82) 55%, rgba(5,6,10,.35) 100%)}
 }

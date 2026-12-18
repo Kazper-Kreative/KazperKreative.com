@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { PROJECTS, GST_STEAM, GST_TRAILER, type ProjectSlug } from "@/data/projects";
+
+// The games on the home page, flagship first.
+const GAMES: ProjectSlug[] = ["gst", "jimothy", "vengeance"];
 
 const MARQUEE = [
   "Unreal Engine 5",
@@ -26,16 +30,18 @@ export default function HomePage() {
       <section className="section home-hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <span className="chip" data-reveal>
-              <span className="dot"></span>Frontier-grade real-time creation
-            </span>
+            <Link href="/work/gst" className="chip chip-link" data-reveal>
+              <span className="dot"></span>Ghost Strike Team · Early Access Jan 14, 2027
+            </Link>
             <h1 className="display" data-reveal data-delay="1">
               We build <span className="grad-text">worlds</span>, brands &amp;
               the people behind them.
             </h1>
             <p className="lead" data-reveal data-delay="2">
               Kazper Kreative is a creative agency and the home of{" "}
-              <strong>Kazper&apos;s Echo</strong>, an Unreal Engine game studio.
+              <strong>Kazper&apos;s Echo</strong>, the Unreal Engine game studio
+              behind <strong>Ghost Strike Team</strong> and{" "}
+              <strong>Jimothy&apos;s Adventure</strong>.
               We engineer cutting-edge experiences and grow the network of
               agents who ship them.
             </p>
@@ -77,6 +83,44 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* GHOST STRIKE TEAM SPOTLIGHT */}
+      <section className="gst-spot" aria-labelledby="gst-spot-title">
+        <div className="gst-spot-art" role="img" aria-label="A Ghost Strike Team squad stacked outside a house, one window lit"></div>
+        <div className="wrap">
+          <div className="gst-spot-inner">
+            <span className="kicker" data-reveal>
+              Kazper&apos;s Echo · Our next game
+            </span>
+            <h2 id="gst-spot-title" data-reveal data-delay="1">
+              <img className="gst-spot-logo" src="/assets/gst-logo.png" alt="Ghost Strike Team" />
+              Shoot them or save them.
+            </h2>
+            <p className="lead" data-reveal data-delay="2">
+              Co-op bodycam horror for up to 6 players. Breach a sealed home,
+              airport or mall and get the people out, while the Entity inside
+              possesses them, and you. Then trap it and banish it with a rite
+              you speak into your own microphone.
+            </p>
+            <div className="gst-spot-facts" data-reveal data-delay="2">
+              <span>Early Access <b>Jan 14, 2027</b></span>
+              <span>Players <b>Solo or up to 6</b></span>
+              <span>Steam <b>Windows</b></span>
+            </div>
+            <div className="hero-actions" data-reveal data-delay="3">
+              <a href={GST_STEAM} target="_blank" rel="noopener" className="btn btn-fill btn-lg">
+                Wishlist on Steam <span className="arrow">→</span>
+              </a>
+              <a href={GST_TRAILER} target="_blank" rel="noopener" className="btn btn-ghost btn-lg">
+                Watch the trailer
+              </a>
+              <Link href="/work/gst" className="btn btn-ghost btn-lg">
+                More about the game
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* MARQUEE */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
@@ -85,6 +129,57 @@ export default function HomePage() {
           ))}
         </div>
       </div>
+
+      {/* FEATURED WORK */}
+      <section className="section">
+        <div className="wrap">
+          <div className="sec-head">
+            <div className="sec-head-text">
+              <span className="kicker" data-reveal>
+                Our games
+              </span>
+              <h2 data-reveal data-delay="1">
+                What we&apos;re making.
+              </h2>
+            </div>
+            <Link href="/work" className="btn btn-ghost" data-reveal data-delay="2">
+              Full portfolio <span className="arrow">→</span>
+            </Link>
+          </div>
+          <div className="work-grid feat">
+            {GAMES.map((slug, i) => {
+              const g = PROJECTS[slug];
+              return (
+                <Link
+                  className="work-item js-proj"
+                  data-proj={slug}
+                  href={`/work/${slug}`}
+                  data-reveal
+                  data-delay={i.toString()}
+                  key={slug}
+                >
+                  <div className="proj-art">
+                    <span className={`status ${g.statusClass}`}>{g.status}</span>
+                    <img
+                      className="art-rounded" loading="lazy" decoding="async"
+                      src={g.art}
+                      alt={g.title}
+                      style={{ aspectRatio: "4 / 3" }}
+                    />
+                  </div>
+                  <div className="work-meta">
+                    <div>
+                      <h4>{g.title}</h4>
+                      <span className="dim">{g.gridLabel}</span>
+                    </div>
+                    <span className={g.flag ? "flag" : "tag"}>{g.gridFlag}</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* DUAL IDENTITY */}
       <section className="section">
@@ -221,63 +316,6 @@ export default function HomePage() {
                 <p className="dim">{c.p}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURED WORK */}
-      <section className="section">
-        <div className="wrap">
-          <div className="sec-head">
-            <div className="sec-head-text">
-              <span className="kicker" data-reveal>
-                In the works
-              </span>
-              <h2 data-reveal data-delay="1">
-                What we&apos;re building.
-              </h2>
-            </div>
-            <Link href="/work" className="btn btn-ghost" data-reveal data-delay="2">
-              Full portfolio <span className="arrow">→</span>
-            </Link>
-          </div>
-          <div className="work-grid two">
-            <Link className="work-item js-proj" data-proj="vengeance" href="/work" data-reveal>
-              <div className="proj-art">
-                <span className="status dev">In Development</span>
-                <img
-                  className="art-rounded" loading="lazy" decoding="async"
-                  src="/assets/vengeance.jpg"
-                  alt="Vengeance: Beyond the Night"
-                  style={{ aspectRatio: "4 / 3" }}
-                />
-              </div>
-              <div className="work-meta">
-                <div>
-                  <h4>Vengeance: Beyond the Night</h4>
-                  <span className="dim">Steam · Action</span>
-                </div>
-                <span className="flag">Agency × Studio</span>
-              </div>
-            </Link>
-            <Link className="work-item js-proj" data-proj="shadow" href="/work" data-reveal data-delay="2">
-              <div className="proj-art">
-                <span className="status dev">In Development</span>
-                <img
-                  className="art-rounded" loading="lazy" decoding="async"
-                  src="/assets/sob.jpg"
-                  alt="Shadows of Beginnings"
-                  style={{ aspectRatio: "4 / 3" }}
-                />
-              </div>
-              <div className="work-meta">
-                <div>
-                  <h4>Shadows of Beginnings</h4>
-                  <span className="dim">Steam · Action RPG</span>
-                </div>
-                <span className="tag">Studio</span>
-              </div>
-            </Link>
           </div>
         </div>
       </section>

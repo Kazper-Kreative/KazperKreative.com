@@ -5,7 +5,7 @@ import WorkFilter from "@/components/site/WorkFilter";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected work from Kazper Kreative: builds from the agency and worlds from the studio, across Roblox and Steam.",
+    "Selected work from Kazper Kreative: Ghost Strike Team and Jimothy's Adventure from the studio, and client builds from the agency.",
   alternates: { canonical: "/work" },
 };
 

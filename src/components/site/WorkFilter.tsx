@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { projectList } from "@/data/projects";
 
 type Filter = "all" | "agency" | "studio" | "dev";
 
@@ -18,44 +19,21 @@ interface Item {
   clientLogo?: string;
 }
 
-const ITEMS: Item[] = [
-  {
-    proj: "vengeance",
-    cat: ["agency", "studio"],
-    dev: true,
-    href: "#",
-    status: "In Development",
-    statusClass: "dev",
-    title: "Vengeance: Beyond the Night",
-    label: "Steam · Action",
-    badge: { flag: true, text: "Agency × Studio" },
-    art: "/assets/vengeance.jpg",
-  },
-  {
-    proj: "shadow",
-    cat: ["studio"],
-    dev: true,
-    href: "#",
-    status: "In Development",
-    statusClass: "dev",
-    title: "Shadows of Beginnings",
-    label: "Steam · Action RPG",
-    badge: { flag: false, text: "Studio" },
-    art: "/assets/sob.jpg",
-  },
-  {
-    proj: "synx",
-    cat: ["agency"],
-    dev: false, // "Ongoing" client engagement, not an in-development title
-    href: "https://sensorops.io/syndojo/",
-    status: "Ongoing",
-    statusClass: "dev",
-    title: "SynX",
-    label: "Sensor Ops · QA + Dev",
-    badge: { flag: false, text: "Agency" },
-    clientLogo: "/assets/sensorops-logo.svg",
-  },
-];
+// The grid follows src/data/projects.ts (PROJECT_ORDER), so it can't drift from the case studies.
+// An "Agency × Studio" project shows under both filters.
+const ITEMS: Item[] = projectList().map((p) => ({
+  proj: p.slug,
+  cat: p.flag === "Agency × Studio" ? ["agency", "studio"] : [p.category],
+  dev: p.inDevelopment,
+  href: "#",
+  status: p.status,
+  statusClass: p.statusClass,
+  title: p.title,
+  label: p.gridLabel,
+  badge: { flag: !!p.flag, text: p.gridFlag ?? (p.category === "agency" ? "Agency" : "Studio") },
+  art: p.art,
+  clientLogo: p.clientLogo,
+}));
 
 const FILTERS: { key: Filter; label: string }[] = [
   { key: "all", label: "All" },

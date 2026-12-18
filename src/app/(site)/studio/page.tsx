@@ -1,36 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import NewsletterForm from "@/components/site/NewsletterForm";
+import { PROJECTS, GST_DISCORD, type ProjectSlug } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Kazper's Echo · Game Studio",
   description:
-    "Kazper's Echo is the in-house game studio of Kazper Kreative, building original worlds on Unreal Engine 5: Vengeance: Beyond the Night and Shadows of Beginnings.",
+    "Kazper's Echo is the in-house game studio of Kazper Kreative, building original games on Unreal Engine 5: Ghost Strike Team (Early Access Jan 14, 2027) and Jimothy's Adventure (out now).",
   alternates: { canonical: "/studio" },
 };
 
-const WORKS = [
-  {
-    proj: "vengeance",
-    statusClass: "dev",
-    status: "In Development",
-    art: "/assets/vengeance.jpg",
-    tags: [{ flag: true, label: "Agency × Studio" }, { flag: false, label: "Steam" }, { flag: false, label: "Action" }],
-    title: "Vengeance: Beyond the Night",
-    desc: "One vigilante stands between the city and the rogue AI clawing through its night. Hunt it down, adapt, and hold the line until dawn.",
-    meta: ["Steam · Windows", "Target: Jul 2026"],
-  },
-  {
-    proj: "shadow",
-    statusClass: "dev",
-    status: "In Development",
-    art: "/assets/sob.jpg",
-    tags: [{ flag: false, label: "Steam" }, { flag: false, label: "Action RPG" }],
-    title: "Shadows of Beginnings",
-    desc: "An action-RPG of ruin and rebuilding. Gather what's left, brave the horrors beyond the walls, and bring the Town of Beginnings back from the dark.",
-    meta: ["Steam · Windows", "Target: Oct 2026"],
-  },
-];
+// The slate, flagship first; cards are built from src/data/projects.ts.
+const WORKS = (["gst", "jimothy", "vengeance"] as ProjectSlug[]).map((slug) => {
+  const p = PROJECTS[slug];
+  return {
+    proj: slug,
+    statusClass: p.statusClass,
+    status: p.status,
+    art: p.art,
+    tags: [
+      ...(p.flag ? [{ flag: true, label: p.flag }] : []),
+      ...p.tags.map((t) => ({ flag: false, label: t })),
+    ],
+    title: p.title,
+    desc: p.desc,
+    meta: p.meta.split(" · "),
+  };
+});
 
 const PILLARS = [
   { ic: "◇", h: "World-first", p: "Places worth getting lost in. Atmosphere, lore and detail before everything else." },
@@ -39,8 +35,8 @@ const PILLARS = [
 ];
 
 const DEVLOG = [
-  { date: "2026 · 05", h: "Vengeance: wiring the rogue-AI threat system", p: "How enemies learn, swarm and adapt, building an AI that actually fights back." },
-  { date: "2026 · 04", h: "Shadows of Beginnings: rebuilding the town", p: "First look at the gather-and-restore loop at the heart of the world." },
+  { date: "2026 · 12", h: "Ghost Strike Team: the store page is live", p: "Early Access opens January 14, 2027. Wishlist it on Steam and watch the first trailer." },
+  { date: "2026 · 10", h: "Jimothy's Adventure is out on Steam", p: "Our first release: a raccoon stealth comedy, published by Nexxverse Games." },
 ];
 
 export default function StudioPage() {
@@ -85,18 +81,19 @@ export default function StudioPage() {
                 In the works
               </span>
               <h2 data-reveal data-delay="1">
-                Two worlds, in motion.
+                Our games.
               </h2>
               <p className="lead" data-reveal data-delay="2">
-                Our current slate, in active development for Steam. Follow along
-                as they take shape.
+                Ghost Strike Team heads into Early Access on January 14, 2027.
+                Jimothy&apos;s Adventure is out now, and Vengeance is waiting in
+                the wings.
               </p>
             </div>
           </div>
-          <div className="proj-grid two">
+          <div className="proj-grid">
             {WORKS.map((w, i) => (
               <Link
-                href="/work"
+                href={`/work/${w.proj}`}
                 className="card proj-card js-proj"
                 data-proj={w.proj}
                 data-reveal
@@ -196,8 +193,8 @@ export default function StudioPage() {
               style={{ maxWidth: 440, margin: "22px auto 14px" }}
             />
             <div className="hero-actions">
-              <a href="https://discord.gg/ThqZ8wfzmC" target="_blank" rel="noopener" className="btn btn-ghost">
-                Join the Discord
+              <a href={GST_DISCORD} target="_blank" rel="noopener" className="btn btn-ghost">
+                Join the Ghost Strike Team Discord
               </a>
               <Link href="/join" className="btn btn-ghost">
                 Work at the studio

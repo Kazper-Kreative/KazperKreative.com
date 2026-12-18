@@ -2,9 +2,16 @@
 // detail modal, and the /work/[slug] case-study pages.
 // Ported from the static site's site.js PROJECTS object + case-*.html pages.
 
-export type ProjectSlug = "mechaverse" | "vengeance" | "shadow" | "synx";
+export type ProjectSlug = "gst" | "jimothy" | "mechaverse" | "vengeance" | "shadow" | "synx";
 
-export type StatusClass = "" | "dev" | "prealpha" | "concept";
+export type StatusClass = "" | "dev" | "prealpha" | "concept" | "out";
+
+export const GST_STEAM =
+  "https://store.steampowered.com/app/5592000/?utm_source=kazperkreative&utm_medium=site&utm_campaign=gst";
+export const GST_TRAILER = "https://www.youtube.com/watch?v=GplBNtEAoMk";
+export const GST_DISCORD = "https://discord.gg/c9VNp33cp";
+export const JIMOTHY_STEAM =
+  "https://store.steampowered.com/app/5082200/?utm_source=kazperkreative&utm_medium=site&utm_campaign=jimothy";
 
 export interface ProjectLink {
   url: string;
@@ -61,6 +68,109 @@ export interface Project {
 }
 
 export const PROJECTS: Record<ProjectSlug, Project> = {
+  gst: {
+    slug: "gst",
+    title: "Ghost Strike Team",
+    status: "Early Access · Jan 14, 2027",
+    statusClass: "dev",
+    flag: "Flagship",
+    tags: ["Steam", "Co-op Horror", "Bodycam"],
+    category: "studio",
+    inDevelopment: true,
+    gridLabel: "Steam · Co-op bodycam horror",
+    gridFlag: "Flagship",
+    meta: "Steam · Windows · Early Access January 14, 2027",
+    desc: "Co-op bodycam horror for up to 6 players. Breach a sealed home, airport or mall and get the people out, while the Entity inside possesses them, and you. Shoot them or save them. Then break its curse, trap it, and banish it with a rite you speak into your own microphone.",
+    art: "/assets/gst.jpg",
+    link: { url: GST_STEAM, label: "Wishlist on Steam" },
+    steamAppId: "5592000",
+    caseLead: "Breach. Rescue. Banish. Co-op bodycam horror for up to 6 players, seen only through your own bodycam.",
+    facts: [
+      { k: "Platform", v: "Steam (Windows)" },
+      { k: "Players", v: "Solo with bots, or up to 6" },
+      { k: "Early Access", v: "Jan 14, 2027" },
+      { k: "Engine", v: "Unreal Engine 5" },
+    ],
+    overview: {
+      kicker: "Overview",
+      title: "Shoot them or save them.",
+      lead: "Ghost Strike Team sends a squad of paranormal operators into a sealed home, airport or mall to get the people out. The Entity inside possesses civilians and your own teammates, so every encounter comes down to a choice made in seconds.",
+      dim: "Everything you see is your own bodycam footage: the fisheye, the static, the burn-in. Each operator has a role, the Entity is played by the AI or by another player, and the only way to end it is to trap it and speak the rite out loud into your mic.",
+    },
+    pillars: {
+      kicker: "Pillars",
+      title: "What makes it different.",
+      items: [
+        { ic: "◇", h: "Shoot or save", p: "The Entity takes the people you came to rescue, and sometimes the operator next to you." },
+        { ic: "◈", h: "Speak the rite", p: "You banish it with your own voice: the rite is spoken into your microphone, not pressed on a key." },
+        { ic: "◆", h: "Only the bodycam", p: "No HUD to hide behind. Your squad, your footage, the lens on your chest." },
+      ],
+    },
+    gallery: {
+      kicker: "Gallery",
+      title: "Straight from the bodycam.",
+      note: "Captured in Unreal Engine 5 · more on the Steam page",
+      images: ["/assets/gst-1.jpg", "/assets/gst-3.jpg", "/assets/gst-4.jpg"],
+    },
+    cta: {
+      kicker: "Wishlist now",
+      title: "Early Access January 14, 2027.",
+      lead: "Wishlist Ghost Strike Team on Steam and you'll hear the moment the squad deploys.",
+      primary: { url: GST_STEAM, label: "Wishlist on Steam ↗" },
+    },
+  },
+
+  jimothy: {
+    slug: "jimothy",
+    title: "Jimothy's Adventure",
+    status: "Out Now",
+    statusClass: "out",
+    tags: ["Steam", "Stealth", "Comedy"],
+    category: "studio",
+    inDevelopment: false,
+    gridLabel: "Steam · Stealth comedy",
+    gridFlag: "Released",
+    meta: "Steam · Windows · Out now · $4.99",
+    desc: "Play as Jimothy, a raccoon trying to keep his family fed. Raid trash cans, haul your loot home, and outsmart increasingly ridiculous patrols as a simple night of scavenging turns into an all-out raccoon hunt.",
+    art: "/assets/jimothy.jpg",
+    link: { url: JIMOTHY_STEAM, label: "Get it on Steam" },
+    steamAppId: "5082200",
+    caseLead: "One raccoon dad. One hungry family. Every agency in town.",
+    facts: [
+      { k: "Platform", v: "Steam (Windows)" },
+      { k: "Released", v: "Oct 30, 2026" },
+      { k: "Price", v: "$4.99" },
+      { k: "Publisher", v: "Nexxverse Games" },
+    ],
+    overview: {
+      kicker: "Overview",
+      title: "A night of scavenging that gets out of hand.",
+      lead: "Jimothy's Adventure is a single-player stealth comedy. Raid the neighborhood's trash cans, haul your loot home to the babies, and stay out of sight as the suburb escalates its response all the way to the FBI.",
+      dim: "It's Kazper's Echo's first released game, developed by the studio and published by Nexxverse Games.",
+    },
+    pillars: {
+      kicker: "Pillars",
+      title: "The shape of the night.",
+      items: [
+        { ic: "◇", h: "Raid and haul", p: "Every bin is a prize. Get the loot home before the babies go hungry." },
+        { ic: "◈", h: "Stay unseen", p: "Hide, wait, and slip past patrols that get stranger as the night goes on." },
+        { ic: "◆", h: "Escalation", p: "The patrols get more ridiculous every night, all the way up to the FBI." },
+      ],
+    },
+    gallery: {
+      kicker: "Gallery",
+      title: "Out on the street.",
+      note: "More on the Steam page",
+      images: ["/assets/jimothy-1.jpg", "/assets/jimothy-2.jpg", "/assets/jimothy-3.jpg"],
+    },
+    cta: {
+      kicker: "Out now",
+      title: "Feed the babies.",
+      lead: "Jimothy's Adventure is out now on Steam for $4.99.",
+      primary: { url: JIMOTHY_STEAM, label: "Get it on Steam ↗" },
+    },
+  },
+
   mechaverse: {
     slug: "mechaverse",
     title: "MechaVerse",
@@ -110,30 +220,30 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   vengeance: {
     slug: "vengeance",
     title: "Vengeance: Beyond the Night",
-    status: "In Development",
-    statusClass: "dev",
+    status: "Concept",
+    statusClass: "concept",
     flag: "Agency × Studio",
-    tags: ["Steam", "Action"],
+    tags: ["Concept", "Action"],
     category: "studio",
-    inDevelopment: true,
-    gridLabel: "Steam · Action",
+    inDevelopment: false,
+    gridLabel: "Concept · Action",
     gridFlag: "Agency × Studio",
-    meta: "Steam · Windows · Target Jul 2026",
+    meta: "Concept · Unreal Engine 5",
     desc: "One vigilante stands between the city and the rogue AI clawing through its night. Hunt it down, adapt, and hold the line until dawn.",
     art: "/assets/vengeance.jpg",
     caseLead:
       "One vigilante stands between the city and the rogue AI clawing through its night.",
     facts: [
-      { k: "Platform", v: "Steam (Windows)" },
-      { k: "Stage", v: "In development" },
-      { k: "Target", v: "Jul 2026" },
+      { k: "Stage", v: "Concept" },
+      { k: "Genre", v: "Action" },
+      { k: "Engine", v: "Unreal Engine 5" },
       { k: "Built", v: "Agency × Studio" },
     ],
     overview: {
       kicker: "Overview",
       title: "A neon-noir hunt against a rogue AI.",
-      lead: "Vengeance: Beyond the Night is a story-driven action game where a lone vigilante hunts the rogue AI tearing through a neon city. Hunt it down, adapt, and hold the line until dawn.",
-      dim: "It's the studio's first Steam title, built through a Kazper Kreative agency contract, proof that the agency and studio halves ship together. More on the story and systems coming soon.",
+      lead: "Vengeance: Beyond the Night is a story-driven action concept: a lone vigilante hunts the rogue AI tearing through a neon city, and has to hold the line until dawn.",
+      dim: "It's an early concept, shaped by the agency and the studio together. The studio's focus right now is Ghost Strike Team's Early Access; Vengeance will get its turn after that.",
     },
     pillars: {
       kicker: "Pillars",
@@ -144,11 +254,11 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
         { ic: "◆", h: "Neon noir", p: "A moody, rain-slicked city built to feel dangerous after dark." },
       ],
     },
-    gallery: { kicker: "Gallery", title: "Scenes from the city.", note: "Screenshots & trailer coming soon" },
+    gallery: { kicker: "Concept", title: "Scenes from the city.", note: "Concept art", images: ["/assets/vengeance.jpg"] },
     cta: {
-      kicker: "Wishlist soon",
-      title: "Follow the descent.",
-      lead: "Vengeance is in active development for Steam. A store page and wishlist are on the way.",
+      kicker: "Early concept",
+      title: "Follow the night.",
+      lead: "Vengeance is an early concept. Follow the studio to hear when it moves forward.",
       comingSoon: true,
     },
   },
@@ -256,11 +366,13 @@ export const PROJECTS: Record<ProjectSlug, Project> = {
   },
 };
 
-// "mechaverse" is intentionally hidden for now (Roblox title). Its data is
-// retained above — re-add it to this array to bring it back across the site.
+// "mechaverse" (Roblox) and "shadow" (Shadows of Beginnings, shelved Dec 2026)
+// are intentionally hidden. Their data is retained above: re-add a slug to this
+// array to bring it back across the site. Ghost Strike Team leads.
 export const PROJECT_ORDER: ProjectSlug[] = [
+  "gst",
+  "jimothy",
   "vengeance",
-  "shadow",
   "synx",
 ];
 

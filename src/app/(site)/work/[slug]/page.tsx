@@ -84,7 +84,9 @@ export default async function CaseStudyPage({
       </Link>
     </>
   ) : (
-    <span className="coming">Steam page coming soon</span>
+    <Link className="btn btn-ghost btn-lg" href="/studio#follow">
+      Follow the studio
+    </Link>
   );
 
   return (
@@ -250,7 +252,9 @@ export default async function CaseStudyPage({
                   </Link>
                 </>
               ) : (
-                <span className="coming">Steam page coming soon</span>
+                <Link className="btn btn-ghost btn-lg" href="/studio#follow">
+                  Follow the studio
+                </Link>
               )}
             </div>
           </div>
